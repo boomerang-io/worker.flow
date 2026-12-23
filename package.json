@@ -9,8 +9,8 @@
   "dependencies": {
     "@boomerang-io/worker-cli": "^0.9.4",
     "@boomerang-io/worker-core": "1.3.11",
-    "@octokit/graphql": "^4.8.0",
-    "@octokit/rest": "^17.3.0",
+    "@octokit/graphql": "^7.1.1",
+    "@octokit/rest": "20.0.2",
     "@sendgrid/client": "^7.6.0",
     "@slack/web-api": "^5.8.0",
     "@slack/webhook": "^5.0.3",
@@ -43,19 +43,26 @@
   "overrides": {
     "@hapi/joi": "npm:joi@17.13.9",
     "@octokit/plugin-paginate-rest": "9.2.2",
-    "@octokit/request-error": "5.1.1",
-    "ajv": "6.14.0",
+    "@octokit/request-error": "^5.1.1",
+    "@octokit/request": "^8.4.1",
+    "ajv": "^6.14.0",
     "axios": "$axios",
     "cross-spawn": "$cross-spawn",
-    "follow-redirects": "1.16.2",
-    "glob": "14.0.6",
+    "follow-redirects": "^1.16.2",
+    "glob": "^14.0.6",
     "shelljs": "$shelljs",
     "node-forge": "^1.4.4",
     "qs": "6.16.2",
     "underscore": "1.13.8",
     "request": "npm:@cypress/request@3.0.0",
     "brace-expansion": "^2.1.7",
-    "jsonwebtoken": "^9.0.2",
+    "jsonwebtoken": {
+      ".": "^9.0.2",
+      "semver": "7.8.6"
+    },
+    "simple-update-notifier": {
+      "semver": "7.8.6"
+    },
     "tmp": "^0.2.4",
     "tough-cookie": "^4.1.3",
     "tar": "^8.0.2",
@@ -76,10 +83,10 @@
   "devDependencies": {
     "chai": "^4.3.6",
     "cross-env": "^5.2.1",
-    "husky": "^1.3.1",
+    "husky": "^4.3.8",
     "lint-staged": "^12.3.2",
     "mocha": "^12.0.3",
-    "nodemon": "^2.0.15",
+    "nodemon": "^3.1.14",
     "prettier": "^1.16.4"
   },
   "husky": {

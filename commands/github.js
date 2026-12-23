@@ -283,31 +283,31 @@ module.exports = {
           .then(teamData => {
             log.debug(teamData.data);
             return {
-              ids: Object.values(teamData.data).map(team => {
-                log.debug("Found Id: ", team.id);
-                return team.id;
+              slugs: Object.values(teamData.data).map(team => {
+                log.debug("Found slug: ", team.slug);
+                return team.slug;
               }),
               repo: repo
             };
           });
       });
       const teamsData = await Promise.all(teamsDataRequests);
-      log.good("Successful retrieval of repositories and team ids");
-      const teamIdRequests = teamsData.map(({ ids, repo }) => {
-        log.debug(ids, ":", repo);
-        Object.values(ids).forEach(id => {
-          log.debug(id, ":", repo);
-          return octokit.teams.createDiscussion({
-            team_id: id,
+      log.good("Successful retrieval of repositories and team slugs");
+      const teamDiscussionRequests = teamsData.flatMap(({ slugs, repo }) => {
+        log.debug(slugs, ":", repo);
+        return slugs.map(team_slug => {
+          log.debug(team_slug, ":", repo);
+          return octokit.teams.createDiscussionInOrg({
+            org: org,
+            team_slug: team_slug,
             title: "Repository Marked As Private",
             body: "Your friendly neighborhood bot, Boomerang Joe, has marked **" + repo + "** as **private**.\n\n_If you have any questions or concerns please contact your Boomerang DevOps representative._"
           });
         });
-        // TODO: if you get back a 404 it means the Access Token doesn't have permissions to teams.
       });
 
       // dispatch all of the promises asynchronously
-      await Promise.all(teamIdRequests);
+      await Promise.all(teamDiscussionRequests);
     } catch (error) {
       log.err(error);
       process.exit(1);
